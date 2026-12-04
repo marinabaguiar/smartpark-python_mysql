@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS smartpark;
-USE smartpark;
+CREATE DATABASE IF NOT EXISTS db_smartpark;
+USE db_smartpark;
 
 CREATE TABLE IF NOT EXISTS movimentacoes (
     id INT AUTO_INCREMENT PRIMARY KEY,

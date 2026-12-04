@@ -13,4 +13,4 @@ from senha_local import SENHA
 DB_HOST = "127.0.0.1"
 DB_USUARIO = "root"
 DB_SENHA = SENHA
-DB_NOME = "smartpark"
+DB_NOME = "db_smartpark"
