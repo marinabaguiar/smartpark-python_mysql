@@ -4,15 +4,6 @@
 
 import movimentacao
 import relatorios as rel
-from financeiro import formatar_moeda
-
-# ---------- ESTADO DO SISTEMA ----------
-# O que o programa precisa lembrar enquanto está aberto.
-# Os outros arquivos só recebem esses valores e devolvem atualizados.
-vagas_ocupadas = 0
-total_entradas = 0
-total_saidas = 0
-faturamento = 0.0
 
 # ---------- MENU ----------
 while True:
@@ -32,25 +23,23 @@ while True:
 
     match opcao:
         case "1":
-            vagas_ocupadas, total_entradas = movimentacao.registrar_entrada(
-                vagas_ocupadas, total_entradas)
+            movimentacao.registrar_entrada()
         case "2":
-            vagas_ocupadas, total_saidas, faturamento = movimentacao.registrar_saida(
-                vagas_ocupadas, total_saidas, faturamento)
+            movimentacao.registrar_saida()
         case "3":
-            rel.mostrar_vagas(vagas_ocupadas)
+            rel.mostrar_vagas()
         case "4":
-            rel.mostrar_faturamento(faturamento, total_saidas)
+            rel.mostrar_faturamento()
         case "5":
-            rel.mostrar_relatorio(total_entradas, total_saidas, vagas_ocupadas, faturamento)
+            rel.mostrar_relatorio()
         case "6":
             rel.mostrar_tabela_precos()
+        case "7":
+            movimentacao.cancelar_entrada()
         case "0":
             # Mostra os totais antes de fechar o programa
             print("Encerrando o SmartPark. Resumo final:")
-            print("Total de entradas:", total_entradas)
-            print("Total de saídas:", total_saidas)
-            print("Faturamento:", formatar_moeda(faturamento))
+            rel.mostrar_resumo_final()
             print("Até logo!")
             break
         case _:
