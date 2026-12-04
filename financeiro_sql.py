@@ -1,4 +1,4 @@
-# financeiro.py
+# financeiro_sql.py
 # Responsável pelo cálculo, formatação de valores e consultas financeiras no banco.
 
 from config import TARIFA_POR_HORA as VALOR_HORA, PERMANENCIA_MINIMA as COBRANCA_MINIMA_HORAS
