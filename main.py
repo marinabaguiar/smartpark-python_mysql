@@ -2,7 +2,7 @@
 # Aqui fica o menu principal do SmartPark e o que controla o programa.
 # É o único arquivo que roda, os outros só são chamados por ele.
 
-import movimentacao
+import movimentacao_sql as movimentacao
 import relatorios as rel
 
 # ---------- MENU ----------
@@ -16,6 +16,7 @@ while True:
     print("4 - Consultar faturamento")
     print("5 - Relatório de movimentações")
     print("6 - Consultar tabela de preços")
+    print("7 - Cancelar entrada")
     print("0 - Encerrar sistema")
     print("=" * 40)
 
