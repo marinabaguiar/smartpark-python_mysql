@@ -2,7 +2,7 @@
 # Aqui fica o menu principal do SmartPark e o que controla o programa.
 # É o único arquivo que roda, os outros só são chamados por ele.
 
-import movimentacao_sql as movimentacao
+import movimentacao
 import relatorios as rel
 
 # ---------- MENU ----------
