@@ -1,59 +1,83 @@
-# SmartPark - Sistema de Estacionamento
+# SmartPark
 
-O SmartPark é um sistema de estacionamento desenvolvido em Python. Ele permite registrar a entrada e a saída de veículos, acompanhar a ocupação das vagas e consultar o faturamento do estacionamento.
+O SmartPark é um sistema de estacionamento desenvolvido em Python e MySQL para a disciplina de Programação em Linguagem Estruturada da Unifacisa. O sistema registra entradas e saídas de veículos, acompanha as vagas e apresenta relatórios de ocupação e faturamento.
 
-O programa possui um menu principal com as opções disponíveis. Por ele, o usuário consegue realizar os registros e consultar as informações do estacionamento.
-
-Projeto da disciplina de Programação em Linguagem Estruturada (Unifacisa).
+**Integrantes:** Marina Xavier Barbosa Aguiar, Danielle Stefhane dos Santos Ataide e Jhonata Lopes Bezerra de Araújo.
 
 ## Funcionalidades
 
-- Registrar a entrada de veículos, com controle de lotação e do horário de funcionamento
-- Registrar a saída de veículos, com cálculo da cobrança e comprovante
-- Consultar as vagas disponíveis e a taxa de ocupação
-- Consultar o faturamento (total, número de saídas e média por saída)
-- Exibir o relatório geral de movimentações
-- Consultar a tabela de preços (simulação de 1 a 5 horas)
-- Encerrar o sistema com um resumo final
+- Registrar entradas e saídas de veículos.
+- Controlar a lotação e o horário de funcionamento.
+- Calcular a cobrança e emitir comprovante de saída.
+- Consultar vagas ocupadas e disponíveis.
+- Consultar faturamento e relatório geral.
+- Consultar a tabela de preços.
 
-## Informações do estacionamento
+## Regras do estacionamento
 
-- Capacidade máxima: 20 veículos
-- Valor por hora: R$ 5,00
-- Horário de funcionamento: das 06h às 22h (o operador informa a hora atual a cada entrada)
-- Tempo mínimo cobrado: 1 hora
+- Capacidade máxima: 20 veículos.
+- Tarifa: R$ 5,00 por hora.
+- Funcionamento: das 06h às 22h.
+- Permanência mínima cobrada: 1 hora.
 
-## Organização dos arquivos
+## Tecnologias
 
-O código está distribuído em cinco arquivos, cada um com uma parte do funcionamento do sistema:
+- Python 3.10 ou superior.
+- MySQL Server 8.0.46.
+- mysql-connector-python.
+- HeidiSQL para visualizar o banco local.
 
-- `main.py`: inicia o programa, mostra o menu e chama as funções dos outros arquivos. É onde ficam os contadores do sistema.
-- `config.py`: contém as configurações utilizadas no estacionamento, como capacidade, valor da hora e horário de funcionamento.
-- `movimentacao.py`: realiza os registros de entrada e saída dos veículos e valida os dados digitados.
-- `financeiro.py`: calcula o valor a ser pago de acordo com o tempo de permanência e formata os valores em reais.
-- `relatorios.py`: apresenta informações sobre vagas ocupadas, faturamento e tabela de preços.
+## Banco de dados MySQL
 
-## Requisitos
+- Banco: `db_smartpark`.
+- Tabela: `movimentacoes`.
+- Host local: `127.0.0.1`.
+- Porta: `3306`.
 
-- Python 3.10 ou superior (o projeto usa `match...case`)
-- Nenhuma biblioteca externa
+A tabela `movimentacoes` contém as colunas:
+
+| Coluna | Descrição |
+|---|---|
+| `id` | Identificador da movimentação |
+| `nome_veiculo` | Nome do veículo |
+| `placa` | Placa do veículo |
+| `data_entrada` | Data e hora da entrada |
+| `data_saida` | Data e hora da saída; fica `NULL` enquanto o veículo está no estacionamento |
+| `horas` | Horas de permanência |
+| `valor` | Valor cobrado |
+
+Use a conta MySQL configurada localmente. Não escreva a senha neste arquivo nem a envie ao GitHub. O código de conexão do grupo fornece acesso ao banco para os módulos Python.
+
+## Instalação do conector
+
+Instale o conector no interpretador Python do projeto:
+
+```bash
+python -m pip install mysql-connector-python
+```
+
+## Organização do projeto
+
+- `main.py`: menu principal do sistema.
+- `config.py`: capacidade, tarifa e horários.
+- `movimentacao.py` e `financeiro.py`: módulos da versão inicial em Python.
+- `movimentacao_sql.py` e `financeiro_sql.py`: módulos da Fase 2 que registram e calculam movimentações usando o MySQL.
+- `relatorios.py`: mostra os relatórios e consulta o MySQL quando não recebe os valores como argumentos.
 
 ## Como executar
 
-Com o projeto aberto no computador, basta executar o arquivo `main.py`:
+Execute `main.py` pelo PyCharm ou, na pasta do projeto, rode:
 
 ```bash
 python main.py
 ```
 
-## Integrantes
+## Teste da Fase 2
 
-- Marina Xavier Barbosa Aguiar
-- Danielle Stefhane dos Santos Ataide
-- Jhonata Lopes Bezerra de Araújo
+Resultado esperado: 3 entradas, 2 saídas, 1 veículo dentro e R$ 25,00 de faturamento. O resultado só deve ser informado depois de executar o teste do projeto.
 
-## Divisão de responsabilidades
+## Divisão do trabalho
 
-- Marina: `main.py` e `config.py`
-- Jhonata: `movimentacao.py` e `financeiro.py`
-- Danielle: `relatorios.py` e `README.md`
+- Marina: `main.py` e `config.py`.
+- Jhonata: `movimentacao.py`, `financeiro.py` e os módulos SQL da Fase 2.
+- Danielle: `relatorios.py` e `README.md`.
