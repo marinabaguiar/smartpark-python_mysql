@@ -120,11 +120,20 @@ def registrar_saida():
         mov_id, nome_veiculo, data_entrada = registro
         data_saida = datetime.now()
 
-        # Calcula a diferença em horas (arredondando para cima, mínimo de 1 hora)
-        diferenca_segundos = (data_saida - data_entrada).total_seconds()
-        horas = math.ceil(diferenca_segundos / 3600)
-        if horas < 1:
-            horas = 1
+        # Pergunta as horas e repete até receber um inteiro positivo
+        horas = 0
+        horas_validas = False
+        while not horas_validas:
+            texto = input("Tempo de permanência (horas inteiras): ")
+            try:
+                horas = int(texto)
+            except ValueError:
+                print("Valor inválido! Digite apenas números inteiros (ex: 2).")
+            else:
+                if horas <= 0:
+                    print("Valor inválido! O tempo deve ser maior que zero.")
+                else:
+                    horas_validas = True
 
         valor = fin.calcular_cobranca(horas)
 
