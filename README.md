@@ -1,50 +1,6 @@
-# SmartPark - Sistema de Estacionamento
+# SmartPark
 
-O SmartPark é um sistema de estacionamento desenvolvido em Python. Ele permite registrar a entrada e a saída de veículos, acompanhar a ocupação das vagas e consultar o faturamento do estacionamento.
-
-O programa possui um menu principal com as opções disponíveis. Por ele, o usuário consegue realizar os registros e consultar as informações do estacionamento.
-
-Projeto da disciplina de Programação em Linguagem Estruturada (Unifacisa).
-
-## Funcionalidades
-
-- Registrar a entrada de veículos, com controle de lotação e do horário de funcionamento
-- Registrar a saída de veículos, com cálculo da cobrança e comprovante
-- Consultar as vagas disponíveis e a taxa de ocupação
-- Consultar o faturamento (total, número de saídas e média por saída)
-- Exibir o relatório geral de movimentações
-- Consultar a tabela de preços (simulação de 1 a 5 horas)
-- Encerrar o sistema com um resumo final
-
-## Informações do estacionamento
-
-- Capacidade máxima: 20 veículos
-- Valor por hora: R$ 5,00
-- Horário de funcionamento: das 06h às 22h (o operador informa a hora atual a cada entrada)
-- Tempo mínimo cobrado: 1 hora
-
-## Organização dos arquivos
-
-O código está distribuído em cinco arquivos, cada um com uma parte do funcionamento do sistema:
-
-- `main.py`: inicia o programa, mostra o menu e chama as funções dos outros arquivos. É onde ficam os contadores do sistema.
-- `config.py`: contém as configurações utilizadas no estacionamento, como capacidade, valor da hora e horário de funcionamento.
-- `movimentacao.py`: realiza os registros de entrada e saída dos veículos e valida os dados digitados.
-- `financeiro.py`: calcula o valor a ser pago de acordo com o tempo de permanência e formata os valores em reais.
-- `relatorios.py`: apresenta informações sobre vagas ocupadas, faturamento e tabela de preços.
-
-## Requisitos
-
-- Python 3.10 ou superior (o projeto usa `match...case`)
-- Nenhuma biblioteca externa
-
-## Como executar
-
-Com o projeto aberto no computador, basta executar o arquivo `main.py`:
-
-```bash
-python main.py
-```
+O SmartPark é um sistema de controle de estacionamento no terminal, desenvolvido em Python e integrado ao MySQL, para a disciplina de Programação em Linguagem Estruturada da Unifacisa (Fase 2). O sistema registra entradas e saídas de veículos, acompanha as vagas e apresenta relatórios de ocupação e faturamento. Os dados ficam salvos de forma permanente no banco.
 
 ## Integrantes
 
@@ -52,8 +8,81 @@ python main.py
 - Danielle Stefhane dos Santos Ataide
 - Jhonata Lopes Bezerra de Araújo
 
-## Divisão de responsabilidades
+## Funcionalidades
 
-- Marina: `main.py` e `config.py`
-- Jhonata: `movimentacao.py` e `financeiro.py`
-- Danielle: `relatorios.py` e `README.md`
+- Registrar a entrada de veículos (modelo e placa), com controle de lotação e do horário de funcionamento.
+- Registrar a saída, com validação das horas, cálculo da cobrança e comprovante.
+- Consultar vagas ocupadas e disponíveis e a taxa de ocupação.
+- Consultar o faturamento (total, número de saídas e média por saída).
+- Exibir o relatório geral de movimentações.
+- Consultar a tabela de preços (simulação de 1 a 5 horas).
+- Cancelar uma entrada lançada por engano (opção 7).
+- Encerrar o sistema com um resumo final.
+
+## Regras do estacionamento
+
+- Capacidade máxima: 20 veículos.
+- Tarifa: R$ 5,00 por hora.
+- Funcionamento: das 06h às 22h.
+- Permanência mínima cobrada: 1 hora.
+
+## Requisitos
+
+- Python 3.10 ou superior (o projeto usa `match...case`).
+- MySQL Server 8.x.
+- Biblioteca `mysql-connector-python`.
+- HeidiSQL (opcional), para visualizar o banco.
+
+## Banco de dados
+
+- Banco: `db_smartpark`.
+- Tabela: `movimentacoes`.
+- Host: `127.0.0.1`, porta `3306`.
+
+| Coluna | Descrição |
+|---|---|
+| `id` | Identificador da movimentação (automático) |
+| `nome_veiculo` | Modelo do veículo |
+| `placa` | Placa do veículo |
+| `data_entrada` | Data e hora da entrada (automática) |
+| `data_saida` | Data e hora da saída; fica `NULL` enquanto o veículo está no estacionamento |
+| `horas` | Horas de permanência |
+| `valor` | Valor cobrado |
+
+## Como executar
+
+1. Instale o MySQL Server e crie a senha do usuário `root`.
+2. Execute o conteúdo de `banco.sql` no HeidiSQL (ou no MySQL Workbench) para criar o banco e a tabela.
+3. Instale o conector:
+
+```bash
+python -m pip install mysql-connector-python
+```
+
+4. Na pasta do projeto, crie o arquivo `senha_local.py` com a sua senha do MySQL (ele não é enviado ao GitHub):
+
+```python
+SENHA = "sua_senha"
+```
+
+5. Execute o sistema:
+
+```bash
+python main.py
+```
+
+## Organização do projeto
+
+- `main.py`: menu principal do sistema.
+- `config.py`: constantes do estacionamento e dados de conexão com o banco.
+- `conexao.py`: função `conectar()`, que abre a conexão com o MySQL.
+- `movimentacao.py`: entrada, saída e cancelamento de veículos (INSERT, UPDATE, DELETE e SELECT).
+- `financeiro.py`: cálculo da cobrança e formatação de valores em reais.
+- `relatorios.py`: vagas, faturamento, relatório geral, resumo final e tabela de preços (SELECT).
+- `banco.sql`: script de criação do banco e da tabela.
+
+## Divisão do trabalho
+
+- Marina: `main.py`, `config.py`, `conexao.py` e `banco.sql`.
+- Jhonata: `movimentacao.py` e `financeiro.py`.
+- Danielle: `relatorios.py` e `README.md`.
